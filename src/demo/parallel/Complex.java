@@ -49,7 +49,15 @@ public class Complex {
     private double re;   // the real part
     private double im;   // the imaginary part
 
-    /** 
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm() {
+        return im;
+    }
+
+    /**
      * create a new object with the given real and imaginary parts
      * 
      * @param real a complex number real part
@@ -83,6 +91,27 @@ public class Complex {
         re = real;
         im = imag;
         return this;
+    }
+
+    public Complex divide(Complex b) {
+        double denom = b.re * b.re + b.im * b.im;
+        double real = (re * b.re + im * b.im) / denom;
+        double imag = (im * b.re - re * b.im) / denom;
+        return new Complex(real, imag);
+    }
+
+    public double modulus() {
+        return Math.sqrt(re * re + im * im);
+    }
+
+    // Возведение в степень
+    public Complex pow(int n) {
+        Complex result = new Complex(1, 0);
+        Complex base = this;
+        for (int i = 0; i < n; i++) {
+            result = result.times(base);
+        }
+        return result;
     }
 
     /**
