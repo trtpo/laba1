@@ -274,9 +274,11 @@ class MandelbrotSetTask extends Task<Long> {
     private int calc(Complex comp) {
         int count = 0;
         Complex c = new Complex(0, 0);
+        Complex con = new Complex(0.00005, 0);
         do {
             c = c.times(c).plus(comp);
-            count++;
+            c = c.minus(con);
+            count+=2;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
@@ -335,7 +337,7 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private Color getColor(int count) {
         if (count >= colors.length) {
-            return Color.BLACK;
+            return Color.BROWN;
         }
         return colors[count];
     }
@@ -351,13 +353,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
+            Color.rgb(200, 140, 70),
+            Color.CHOCOLATE,
             Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.CHOCOLATE,
+            Color.rgb(230, 140, 70),
+            Color.CHOCOLATE,
+            Color.rgb(190, 140, 70)
         };
         
         /**
