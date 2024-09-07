@@ -60,6 +60,13 @@ public class Complex {
         re = real;
         im = imag;
     }
+    public double getReal() {
+        return re;
+    }
+
+    public double getImaginary() {
+        return im;
+    }
 
     /**
      * Add operation.
