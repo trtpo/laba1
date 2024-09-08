@@ -85,6 +85,16 @@ public class Complex {
         return this;
     }
 
+    public Complex divide(Complex other) {
+        double real = (re * other.re + im * other.im) / (other.re * other.re + other.im * other.im);
+        double imag = (im * other.re - re * other.im) / (other.re * other.re + other.im * other.im);
+        return new Complex(real, -imag);
+    }
+
+    public Complex subtract(Complex other) {
+        return new Complex(re - other.re, im - other.im);
+    }
+
     /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
@@ -92,5 +102,13 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm() {
+        return im;
     }
 }
