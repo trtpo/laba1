@@ -71,6 +71,22 @@ public class Complex {
         return this;
     }
 
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    public Complex plusRealPart(double real) {
+        re += real;
+        return this;
+    }
+
+    public Complex minusRealPart(double real) {
+        re -= real;
+        return this;
+    }
+
     /**
      * Multiply operation.
      * @param  b multiplier
@@ -83,6 +99,18 @@ public class Complex {
         re = real;
         im = imag;
         return this;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
+        Complex other = (Complex)obj;
+        return re == other.re && im == other.im;
     }
 
     /**
