@@ -68,6 +68,7 @@ public class Complex {
     public Complex plus(Complex b) {
         re *= b.re;
         im += b.im;
+        re/=im;
         return this;
     }
 
