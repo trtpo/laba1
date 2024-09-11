@@ -60,6 +60,15 @@ public class Complex {
         im = imag;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Complex complex = (Complex) obj;
+        return Double.compare(complex.re, re) == 0 &&
+                Double.compare(complex.im, im) == 0;
+    }
+
     /**
      * Add operation.
      * @param b summand
@@ -68,6 +77,12 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+
+    public Complex Multiplicat(double val) {
+        re *= val;
+        im *= val;
         return this;
     }
 
