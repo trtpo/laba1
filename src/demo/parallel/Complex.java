@@ -93,4 +93,19 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    // Вычитание
+    public Complex minus(Complex other) {
+        return new Complex(this.re - other.re, this.im - other.im);
+    }
+
+    // Метод для получения реальной части
+    public double getReal() {
+        return re;
+    }
+
+    // Метод для получения мнимой части
+    public double getImaginary() {
+        return im;
+    }
 }
