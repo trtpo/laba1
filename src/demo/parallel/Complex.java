@@ -50,6 +50,20 @@ public class Complex {
     private double im;   // the imaginary part
 
     /** 
+     * return real part of complex number
+     */
+    public double getRe()  {
+        return re;
+    }
+
+    /** 
+     * return imaginary part of complex number
+     */
+    public double getIm()  {
+        return im;
+    }
+
+    /** 
      * create a new object with the given real and imaginary parts
      * 
      * @param real a complex number real part
@@ -68,6 +82,17 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+
+    /**
+     * Substract operation.
+     * @param b right hand operand
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
         return this;
     }
 
