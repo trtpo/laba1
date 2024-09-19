@@ -30,6 +30,8 @@
  */
 package demo.parallel;
 
+import java.util.Objects;
+
 
 /**
  * A complex number is a number that can be expressed in the form a + b * i, where
@@ -71,6 +73,21 @@ public class Complex {
         return this;
     }
 
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+    public Complex divide(Complex b) {
+        if (b.re == 0 && b.im == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        double denominator = b.re * b.re + b.im * b.im;
+        double real = (this.re * b.re + this.im * b.im) / denominator;
+        double imag = (this.im * b.re - this.re * b.im) / denominator;
+        return new Complex(real, imag);
+    }
+
     /**
      * Multiply operation.
      * @param  b multiplier
@@ -83,6 +100,18 @@ public class Complex {
         re = real;
         im = imag;
         return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Complex complex)) return false;
+        return Double.compare(re, complex.re) == 0 && Double.compare(im, complex.im) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(re, im);
     }
 
     /**
