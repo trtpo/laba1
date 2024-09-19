@@ -29,8 +29,6 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 package demo.parallel;
-
-
 /**
  * A complex number is a number that can be expressed in the form a + b * i, where
  * a and b are real numbers and i is the imaginary unit, which satisfies the
@@ -45,13 +43,27 @@ package demo.parallel;
  * @author Alexander Kouznetsov, Tristan Yan
  */
 public class Complex {
-    
+
     private double re;   // the real part
     private double im;   // the imaginary part
 
-    /** 
+    /**
+     * return real part of complex number
+     */
+    public double getRe()  {
+        return re;
+    }
+
+    /**
+     * return imaginary part of complex number
+     */
+    public double getIm()  {
+        return im;
+    }
+
+    /**
      * create a new object with the given real and imaginary parts
-     * 
+     *
      * @param real a complex number real part
      * @param imag a complex number imaginary part 
      */
@@ -59,7 +71,6 @@ public class Complex {
         re = real;
         im = imag;
     }
-
     /**
      * Add operation.
      * @param b summand
@@ -70,7 +81,16 @@ public class Complex {
         im += b.im;
         return this;
     }
-
+    /**
+     * Substract operation.
+     * @param b right hand operand
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
     /**
      * Multiply operation.
      * @param  b multiplier
@@ -84,12 +104,11 @@ public class Complex {
         im = imag;
         return this;
     }
-
     /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
-    */
+     */
     public double lengthSQ() {
         return re * re + im * im;
     }
