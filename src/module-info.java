@@ -6,6 +6,7 @@ module laba1 {
     requires javafx.web;
     requires javafx.media;
     requires javafx.swing;
+    requires org.junit.jupiter.api;
 
     exports demo.parallel;
 }
