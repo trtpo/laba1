@@ -38,9 +38,9 @@ import javafx.scene.image.PixelWriter;
 import javafx.scene.paint.Color;
 
 
-/**
+/*
  * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
+  MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int,
  * double, double, double, double, double, double, double, double, boolean) 
  * constructor} for parameters list. The task returns time in milliseconds as 
  * its calculated value.
@@ -70,7 +70,7 @@ class MandelbrotSetTask extends Task<Long> {
     private static final double LENGTH_BOUNDARY = 6d;
 
     /**
-     * For antialiasing we break each pixel into 3x3 grid and interpolate 
+     * For antialiasing, we break each pixel into 3x3 grid and interpolate
      * between values calculated on those grid positions
      */
     private static final int ANTIALIASING_BASE = 3;
@@ -275,7 +275,7 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            c = c.pow(3).minus(comp).plus(comp.times(c));
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -334,10 +334,19 @@ class MandelbrotSetTask extends Task<Long> {
      * @return color from pre-calculated table
      */
     private Color getColor(int count) {
+         double gammaValue = 3.0;
         if (count >= colors.length) {
             return Color.BLACK;
         }
-        return colors[count];
+        Color color = colors[count];
+        return applyGamma(color, gammaValue); // gammaValue - значение гаммы
+    }
+
+    private Color applyGamma(Color color, double gamma) {
+        double r = Math.pow(color.getRed(), gamma);
+        double g = Math.pow(color.getGreen(), gamma);
+        double b = Math.pow(color.getBlue(), gamma);
+        return new Color(clamp(r), clamp(g), clamp(b), color.getOpacity());
     }
     
     /**
