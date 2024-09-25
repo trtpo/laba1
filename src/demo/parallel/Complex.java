@@ -86,6 +86,36 @@ public class Complex {
     }
 
     /**
+     * Division operation.
+     * @param b divisor
+     * @return this Complex object whose value is (this / b)
+     */
+    public Complex divide(Complex b) {
+        Complex a = this;
+        double denominator = b.re * b.re + b.im * b.im;
+        double real = (a.re * b.re + a.im * b.im) / denominator;
+        double imag = (a.im * b.re - a.re * b.im) / denominator;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Get the real part of the complex number.
+     * @return the real part
+     */
+    public double getRe() {
+        return re;
+    }
+    /**
+     * Get the imaginary part of the complex number.
+     * @return the imaginary part
+     */
+    public double getIm() {
+        return im;
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
