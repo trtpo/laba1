@@ -45,9 +45,11 @@ package demo.parallel;
  * @author Alexander Kouznetsov, Tristan Yan
  */
 public class Complex {
-    
-    private double re;   // the real part
-    private double im;   // the imaginary part
+
+    public double re;
+    public double im;
+    // the real part
+      // the imaginary part
 
     /** 
      * create a new object with the given real and imaginary parts
@@ -68,6 +70,12 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
         return this;
     }
 
