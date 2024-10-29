@@ -31,29 +31,15 @@
 package demo.parallel;
 
 
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.stream.IntStream;
 import javafx.concurrent.Task;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.paint.Color;
 
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
-/**
- * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
- * double, double, double, double, double, double, double, double, boolean) 
- * constructor} for parameters list. The task returns time in milliseconds as 
- * its calculated value.
- * 
- * <p><i>
- * This source code is provided to illustrate the usage of a given feature
- * or technique and has been deliberately simplified. Additional steps
- * required for a production-quality application, such as security checks,
- * input validation and proper error handling, might not be present in
- * this sample code.</i>
- * 
- * @author Alexander Kouznetsov, Tristan Yan
- */
+
+
 class MandelbrotSetTask extends Task<Long> {
     
     /**
@@ -268,22 +254,21 @@ class MandelbrotSetTask extends Task<Long> {
      * This number is used to choose a color for this pixel for precalculated 
      * color tables.
      *
-     * @param comp a complex number used for calculation
      * @return number of iterations a value stayed within a given disk.
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            z = z.times(z).plus(comp).divide(new Complex(1, 1)); // (z^2 + c) / (1 + i)
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
     /**
      * Calculates a color of a given pixel on the image using 
-     * {@link #calc(demo.parallel.Complex) } method.
+
      * @param x x coordinate of the pixel in the image
      * @param y y coordinate of the pixel in the image
      * @return calculated color of the pixel
@@ -329,15 +314,19 @@ class MandelbrotSetTask extends Task<Long> {
 
     /**
      * Returns a color for a given iteration count.
-     * @param count number of iterations return by 
-     * {@link #calc(demo.parallel.Complex)} method
+     * @param count number of iterations return by
      * @return color from pre-calculated table
      */
     private Color getColor(int count) {
         if (count >= colors.length) {
             return Color.BLACK;
         }
-        return colors[count];
+        double gamma = 0.5; // Измените значение, чтобы настроить гамму
+        double normalizedCount = (double) count / (colors.length - 1);
+        double correctedValue = Math.pow(normalizedCount, gamma);
+
+        int index = (int) (correctedValue * (colors.length - 1));
+        return colors[index];
     }
     
     /**
