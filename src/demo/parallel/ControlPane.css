@@ -44,7 +44,8 @@
 }
 
 .progress-indicator {
-    -fx-progress-color: #bcd489;
+    -fx-progre
+    ss-color: #bcd489;
 }
 
 .progress-indicator .percentage {
@@ -71,7 +72,7 @@
 }
 
 #open-close-toggle-button:hover {
-    -fx-background-color: lightgray;
+    -fx-background-color: rgba(144, 37, 241, 0.52);
 }
 
 .time .bar {
