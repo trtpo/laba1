@@ -31,6 +31,8 @@
 package demo.parallel;
 
 
+import java.util.Objects;
+
 /**
  * A complex number is a number that can be expressed in the form a + b * i, where
  * a and b are real numbers and i is the imaginary unit, which satisfies the
@@ -49,7 +51,15 @@ public class Complex {
     private double re;   // the real part
     private double im;   // the imaginary part
 
-    /** 
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm(){
+        return im;
+    }
+
+    /**
      * create a new object with the given real and imaginary parts
      * 
      * @param real a complex number real part
@@ -69,6 +79,16 @@ public class Complex {
         re += b.re;
         im += b.im;
         return this;
+    }
+
+    public Complex sub(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    public Complex neg() {
+        return new Complex(-this.re, -this.im);
     }
 
     /**
@@ -92,5 +112,16 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Complex complex)) return false;
+        return Double.compare(re, complex.re) == 0 && Double.compare(im, complex.im) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(re, im);
     }
 }
