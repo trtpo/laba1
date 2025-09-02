@@ -49,6 +49,14 @@ public class Complex {
     private double re;   // the real part
     private double im;   // the imaginary part
 
+    public double getReal() {
+        return re;
+    }
+
+    public double getImaginary() {
+        return im;
+    }
+
     /** 
      * create a new object with the given real and imaginary parts
      * 
@@ -82,6 +90,16 @@ public class Complex {
         double imag = a.re * b.im + a.im * b.re;
         re = real;
         im = imag;
+        return this;
+    }
+
+    public Complex power4() {
+        double a = re;
+        double b = im;
+        double realSq = a * a - b * b;
+        double imagSq = 2 * a * b;
+        re = realSq * realSq - imagSq * imagSq;
+        im = 2 * realSq * imagSq;
         return this;
     }
 
