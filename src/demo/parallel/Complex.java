@@ -113,4 +113,17 @@ public class Complex {
         im = imag;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "(" + re + " + " + im + "i)";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Complex other = (Complex) obj;
+        return Math.abs(re - other.re) < 0.0001 && Math.abs(im - other.im) < 0.0001;
+    }
 }
