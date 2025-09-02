@@ -65,6 +65,15 @@ public class Complex {
      * @param b summand
      * @return this Complex object whose value is (this + b)
      */
+
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm() {
+        return im;
+    }
+
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
@@ -85,6 +94,24 @@ public class Complex {
         return this;
     }
 
+    public Complex substract(Complex b) {
+        Complex a = this;
+        double real = a.re - b.re;
+        double imag = a.im - b.re;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    public Complex div(Complex b) {
+        Complex a = this;
+        double denominator = (b.re*b.re)+(b.im*b.im);
+        double real = (a.re * b.re + a.im * b.im);
+        double imag = (b.re * a.im - a.re * b.im);
+        re = real / denominator;
+        im = imag / denominator;
+        return this;
+    }
     /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
