@@ -275,9 +275,15 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
-            count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        // z = sin(z² + c) * 0.5 + cos(z) * 0.3
+        Complex c2 = c.times(c);
+        Complex term1 = c2.plus(comp).sin().times(new Complex(0.5, 0));
+        Complex term2 = c.cos().times(new Complex(0.3, 0));
+        
+        c = term1.plus(term2);
+        
+        count++;
+    } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
@@ -352,11 +358,11 @@ class MandelbrotSetTask extends Task<Long> {
          */
         Color[] cc = {
             Color.rgb(40, 0, 0),
-            Color.RED,
+            Color.GREEN,
             Color.WHITE,
-            Color.RED,
+            Color.GRAY,
             Color.rgb(100, 0, 0),
-            Color.RED,
+            Color.BLUE,
             Color.rgb(50, 0, 0)
         };
         
