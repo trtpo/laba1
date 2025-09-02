@@ -97,7 +97,7 @@ public class Complex {
     public Complex substract(Complex b) {
         Complex a = this;
         double real = a.re - b.re;
-        double imag = a.im - b.re;
+        double imag = a.im - b.im;
         re = real;
         im = imag;
         return this;
