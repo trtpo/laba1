@@ -93,4 +93,24 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    /**
+     * Division operation.
+     * @param  b divisor
+     * @return this Complex object whose value is this / b
+     * @throws ArithmeticException if divisor is zero (both real and imaginary parts are zero)
+     */
+    public Complex div(Complex b) {
+        double denominator = b.re * b.re + b.im * b.im;
+        if (denominator == 0) {
+            throw new ArithmeticException("Division by zero complex number");
+        }
+
+        double real = (re * b.re + im * b.im) / denominator;
+        double imag = (im * b.re - re * b.im) / denominator;
+
+        re = real;
+        im = imag;
+        return this;
+    }
 }
