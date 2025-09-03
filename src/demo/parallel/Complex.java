@@ -86,6 +86,51 @@ public class Complex {
     }
 
     /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    /**
+     * Division operation.
+     * @param b divisor
+     * @return this Complex object whose value is this / b
+     * @throws ArithmeticException if divisor is zero
+     */
+    public Complex divide(Complex b) {
+        double denominator = b.re * b.re + b.im * b.im;
+        if (Math.abs(denominator) < 1e-10) {
+            throw new ArithmeticException("Division by zero");
+        }
+        double real = (re * b.re + im * b.im) / denominator;
+        double imag = (im * b.re - re * b.im) / denominator;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Get the real part of the complex number
+     * @return real part
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * Get the imaginary part of the complex number
+     * @return imaginary part
+     */
+    public double getIm() {
+        return im;
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
