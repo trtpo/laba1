@@ -40,7 +40,7 @@ import javafx.scene.paint.Color;
 
 /**
  * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
+
  * double, double, double, double, double, double, double, double, boolean) 
  * constructor} for parameters list. The task returns time in milliseconds as 
  * its calculated value.
@@ -275,7 +275,7 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            c = c.pow(c, 3).plus(comp);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -294,6 +294,8 @@ class MandelbrotSetTask extends Task<Long> {
         Complex calPixel = new Complex(re, im);
         return getColor(calc(calPixel));
     }
+
+
 
     /**
      * Calculates antialised color of a given pixel on the image by dividing
@@ -335,7 +337,7 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private Color getColor(int count) {
         if (count >= colors.length) {
-            return Color.BLACK;
+            return Color.rgb(3,69,105);
         }
         return colors[count];
     }
@@ -351,13 +353,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(166,121,0),
+                Color.rgb(255,217,115),
+                Color.rgb(255,107,64),
+                Color.rgb(255,217,115),
+                Color.rgb(255,203,64),
+                Color.rgb(255,217,115),
+                Color.rgb(191,152,48)
         };
         
         /**
