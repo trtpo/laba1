@@ -295,6 +295,8 @@ class MandelbrotSetTask extends Task<Long> {
         return getColor(calc(calPixel));
     }
 
+
+
     /**
      * Calculates antialised color of a given pixel on the image by dividing
      * real and imaginary value ranges of a pixel by {@link #ANTIALIASING_BASE}
