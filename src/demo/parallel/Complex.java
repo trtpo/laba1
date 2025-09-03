@@ -111,6 +111,22 @@ public class Complex {
     }
 
     /**
+     * Get the real part of the complex number
+     * @return real part
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * Get the imaginary part of the complex number
+     * @return imaginary part
+     */
+    public double getIm() {
+        return im;
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
