@@ -61,37 +61,37 @@ public class Complex {
     }
 
     /**
+     * Конструктор копирования
+     */
+    public Complex(Complex other) {
+        this.re = other.re;
+        this.im = other.im;
+    }
+
+    public double getRe() { return re; }
+    public double getIm() { return im; }
+
+    /**
      * Add operation.
      * @param b summand
      * @return this Complex object whose value is (this + b)
      */
     public Complex plus(Complex b) {
-        re += b.re;
-        im += b.im;
-        return this;
+        return new Complex(this.re + b.re, this.im + b.im);
     }
 
-    /**
-     * Multiply operation.
-     * @param  b multiplier
-     * @return this Complex object whose value is this * b
-     */
-    public Complex times(Complex b) {
-        Complex a = this;
-        double real = a.re * b.re - a.im * b.im;
-        double imag = a.re * b.im + a.im * b.re;
-        re = real;
-        im = imag;
-        return this;
-    }
-
-    /**
-     * Вычитание: this - b
-     */
     public Complex minus(Complex b) {
-        re -= b.re;
-        im -= b.im;
-        return this;
+        return new Complex(this.re - b.re, this.im - b.im);
+    }
+
+    public Complex times(Complex b) {
+        double real = this.re * b.re - this.im * b.im;
+        double imag = this.re * b.im + this.im * b.re;
+        return new Complex(real, imag);
+    }
+
+    public Complex times(double scalar) {
+        return new Complex(this.re * scalar, this.im * scalar);
     }
 
     public Complex divide(Complex b) {
@@ -121,9 +121,50 @@ public class Complex {
         return new Complex(real, imag);
     }
 
+    public Complex cos() {
+        double real = Math.cos(this.re) * Math.cosh(this.im);
+        double imag = -Math.sin(this.re) * Math.sinh(this.im);
+        return new Complex(real, imag);
+    }
+
+    /**
+     * Тангенс: tan(this) (возвращает новый объект)
+     */
+    public Complex tan() {
+        Complex numerator = this.sin();
+        Complex denominator = this.cos();
+        return numerator.divide(denominator);
+    }
+
+    /**
+     * Гиперболический синус: sinh(this) (возвращает новый объект)
+     */
+    public Complex sinh() {
+        double real = Math.sinh(this.re) * Math.cos(this.im);
+        double imag = Math.cosh(this.re) * Math.sin(this.im);
+        return new Complex(real, imag);
+    }
+
+    public Complex cosh() {
+        double real = Math.cosh(this.re) * Math.cos(this.im);
+        double imag = Math.sinh(this.re) * Math.sin(this.im);
+        return new Complex(real, imag);
+    }
+
+
     public Complex exp() {
         double expRe = Math.exp(this.re);
         return new Complex(expRe * Math.cos(this.im), expRe * Math.sin(this.im));
+    }
+
+    public Complex log() {
+        double r = Math.sqrt(this.re * this.re + this.im * this.im);
+        double theta = Math.atan2(this.im, this.re);
+        return new Complex(Math.log(r), theta);
+    }
+
+    public Complex conjugate() {
+        return new Complex(this.re, -this.im);
     }
 
     public Complex sqrt() {
@@ -147,5 +188,14 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    public double arg() {
+        return Math.atan2(im, re);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%.3f + %.3fi", re, im);
     }
 }
