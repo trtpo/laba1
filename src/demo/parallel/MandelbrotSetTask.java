@@ -264,20 +264,16 @@ class MandelbrotSetTask extends Task<Long> {
     /**
      * Calculates number of iterations a complex quadratic polynomials
      * stays within a disk of some finite radius for a given complex number.
-     * 
-     * This number is used to choose a color for this pixel for precalculated 
-     * color tables.
      *
-     * @param comp a complex number used for calculation
+     * @param comp a complex number used for calculation (это наша константа 'c' в уравнении)
      * @return number of iterations a value stayed within a given disk.
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex c = new Complex(0, 0); // z_0 = 0
         do {
-            Complex one = new Complex(1.0, 0.0);
-            c.times(c).times(one).plus(comp);
-
+            Complex conjugatedComp = new Complex(comp.getRe(), comp.getIm()).conjugate();
+            c.pow(2).plus(conjugatedComp);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
