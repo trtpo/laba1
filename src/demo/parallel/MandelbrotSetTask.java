@@ -275,8 +275,7 @@ class MandelbrotSetTask extends Task<Long> {
         Complex z = new Complex(0, 0);
         do {
             Complex z2 = new Complex(z.re, z.im).times(z);
-            Complex c2 = new Complex(comp.re, comp.im).times(comp);
-            z = z2.plus(c2);
+            z = z2.minus(new Complex(comp.re, comp.im));
             count++;
         } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
