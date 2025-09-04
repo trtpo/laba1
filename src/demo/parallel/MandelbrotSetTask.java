@@ -275,11 +275,15 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            // z = (z^3 - c) / 2
+            c = c.times(c).times(c)
+                    .minus(comp)
+                    .div(2.0);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
+
 
     /**
      * Calculates a color of a given pixel on the image using 
@@ -351,13 +355,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(20, 0, 40),      // тёмный фиолетовый (почти чёрный с фиолетовым оттенком)
+                Color.PURPLE,              // основной фиолетовый
+                Color.MEDIUMPURPLE,        // мягкий средний фиолетовый
+                Color.VIOLET,              // светло-фиолетовый
+                Color.ORCHID,              // сиреневый
+                Color.PLUM,                // нежно-фиолетовый
+                Color.rgb(240, 230, 250)   // очень светлый (lavender)
         };
         
         /**
