@@ -65,6 +65,15 @@ public class Complex {
      * @param b summand
      * @return this Complex object whose value is (this + b)
      */
+
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm() {
+        return im;
+    }
+
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
@@ -80,6 +89,56 @@ public class Complex {
         Complex a = this;
         double real = a.re * b.re - a.im * b.im;
         double imag = a.re * b.im + a.im * b.re;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.getRe();
+        im -= b.getIm();
+        return this;
+    }
+
+    /**
+     * Square operation.
+     * @return this Complex object whose value is this / b
+     */
+    public Complex square() {
+        Complex a = this;
+        Complex square = new Complex(0, 0);
+        square = a.times(a);
+        return square;
+    }
+
+    /**
+     * Cube operation.
+     * @return this Complex object whose value is this / b
+     */
+    public Complex cube() {
+        Complex a = this;
+        Complex square = a.times(a);  // Сначала находим квадрат числа
+        return square.times(a);       // Умножаем квадрат на исходное число для куба
+    }
+
+
+    /**
+     * Divide operation.
+     * @param b divisor
+     * @return this Complex object whose value is this / b
+     */
+    public Complex divide(Complex b) {
+        double denominator = b.getRe() * b.getRe() + b.getIm() * b.getIm();
+        if (denominator == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        double real = (re * b.getRe() + im * b.getIm()) / denominator;
+        double imag = (im * b.getRe() - re * b.getIm()) / denominator;
         re = real;
         im = imag;
         return this;
