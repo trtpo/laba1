@@ -45,15 +45,15 @@ package demo.parallel;
  * @author Alexander Kouznetsov, Tristan Yan
  */
 public class Complex {
-    
-    private double re;   // the real part
-    private double im;   // the imaginary part
 
-    /** 
+    public double re;   // the real part
+    public double im;   // the imaginary part
+
+    /**
      * create a new object with the given real and imaginary parts
-     * 
+     *
      * @param real a complex number real part
-     * @param imag a complex number imaginary part 
+     * @param imag a complex number imaginary part
      */
     public Complex(double real, double imag) {
         re = real;
@@ -85,8 +85,28 @@ public class Complex {
         return this;
     }
 
+    public Complex power3() {
+        double a = re;
+        double b = im;
+
+        re = a*a*a - 3*a*b*b;
+        im = 3*a*a*b - b*b*b;
+
+        return this;
+    }
+
+    public Complex power4() {
+        double a = re;
+        double b = im;
+
+        re = a*a*a*a - 6*a*a*b*b + b*b*b*b;
+        im = 4*a*a*a*b - 4*a*b*b*b;
+
+        return this;
+    }
+
     /**
-     * Square of Complex object's length, we're using square of length to 
+     * Square of Complex object's length, we're using square of length to
      * eliminate the computation of square root
      * @return square of length
     */
