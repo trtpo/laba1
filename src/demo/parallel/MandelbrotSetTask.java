@@ -40,8 +40,8 @@ import javafx.scene.paint.Color;
 
 /**
  * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
- * double, double, double, double, double, double, double, double, boolean) 
+ * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int,
+ * double, double, double, double, double, double, double, double, boolean)
  * constructor} for parameters list. The task returns time in milliseconds as 
  * its calculated value.
  * 
@@ -275,7 +275,10 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex c2 = c.times(c);
+            Complex term1 = c2.plus(comp).sin().times(new Complex(0.5, 0));
+            Complex term2 = c.cos().times(new Complex(0.3, 0));
+            c = term1.plus(term2);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -351,13 +354,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.rgb(0, 255, 150),
+            Color.rgb(250,150,0),
+            Color.WHEAT,
+            Color.rgb(17, 0, 255),
+            Color.rgb(200, 7, 200),
+            Color.YELLOW,
+            Color.rgb(75, 150, 200)
         };
         
         /**
@@ -365,7 +368,7 @@ class MandelbrotSetTask extends Task<Long> {
          */
         double[] cp = {
             0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
+
         /**
          * Color table population
          */
