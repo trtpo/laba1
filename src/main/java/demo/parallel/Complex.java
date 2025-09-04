@@ -111,7 +111,9 @@ public class Complex {
      */
     public Complex square() {
         Complex a = this;
-        return a.times(a);
+        Complex square = new Complex(0, 0);
+        square = a.times(a);
+        return square;
     }
 
     /**
@@ -120,8 +122,10 @@ public class Complex {
      */
     public Complex cube() {
         Complex a = this;
-        return a.times(a).times(a);
+        Complex square = a.times(a);  // Сначала находим квадрат числа
+        return square.times(a);       // Умножаем квадрат на исходное число для куба
     }
+
 
     /**
      * Divide operation.
