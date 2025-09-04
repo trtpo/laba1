@@ -46,8 +46,8 @@ package demo.parallel;
  */
 public class Complex {
     
-    private double re;   // the real part
-    private double im;   // the imaginary part
+    public double re;   // the real part
+    public double im;   // the imaginary part
 
     /** 
      * create a new object with the given real and imaginary parts
@@ -92,5 +92,30 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    /**
+     * Divide operation.
+     * @param b divisor
+     * @return this Complex object whose value is (this / b)
+     */
+    public Complex divide(Complex b) {
+        double den = b.lengthSQ();
+        if (den == 0) {
+            re = 0;  // Handle division by zero gracefully
+            im = 0;
+        } else {
+            double newRe = (re * b.re + im * b.im) / den;
+            double newIm = (im * b.re - re * b.im) / den;
+            re = newRe;
+            im = newIm;
+        }
+        return this;
     }
 }
