@@ -273,14 +273,14 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex z2 = new Complex(z.re, z.im).times(z);  // z^2
+            z = z2.minus(new Complex(comp.re, comp.im));  // z = z^2 - c (using new minus)
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
-
     /**
      * Calculates a color of a given pixel on the image using 
      * {@link #calc(demo.parallel.Complex) } method.
@@ -346,26 +346,26 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        
         /**
-         * Color stops for colors table: color values
+         * Color stops for colors table: color values (changed to green to purple tones)
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(0, 50, 0),      // Dark green
+                Color.GREEN,
+                Color.rgb(128, 0, 128),   // Purple
+                Color.MAGENTA,
+                Color.rgb(0, 128, 0),     // Medium green
+                Color.VIOLET,
+                Color.rgb(75, 0, 130)     // Indigo
         };
-        
+
         /**
          * Color stops for colors table: relative position in the table
          */
         double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
+                0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,
+        };
+
         /**
          * Color table population
          */
@@ -379,4 +379,5 @@ class MandelbrotSetTask extends Task<Long> {
             colors[i] = cc[j].interpolate(cc[j + 1], val);
         }
     }
+
 }
