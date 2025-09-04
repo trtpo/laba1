@@ -40,8 +40,7 @@ import javafx.scene.paint.Color;
 
 /**
  * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
- * double, double, double, double, double, double, double, double, boolean) 
+ * double, double, double, double, double, double, double, double, boolean)
  * constructor} for parameters list. The task returns time in milliseconds as 
  * its calculated value.
  * 
@@ -273,11 +272,12 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex z2 = new Complex(z.re, z.im).times(z);
+            z = z2.minus(new Complex(comp.re, comp.im));
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
@@ -346,29 +346,23 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
+
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(0, 0, 40),
+                Color.BLUE,
+                Color.WHITE,
+                Color.BLUE,
+                Color.rgb(0, 0, 100),
+                Color.BLUE,
+                Color.rgb(0, 0, 50)
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
+
+
         double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
+                0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,
+        };
+
+
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);
