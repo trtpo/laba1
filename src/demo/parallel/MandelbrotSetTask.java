@@ -270,13 +270,12 @@ class MandelbrotSetTask extends Task<Long> {
      * @param comp a complex number used for calculation
      * @return number of iterations a value stayed within a given disk.
      */
-    public int calc(Complex comp) {
+    private int calc(Complex comp) {
         int count = 0;
         Complex z = new Complex(0, 0);
         do {
             Complex z2 = new Complex(z.re, z.im).times(z);
-            Complex c2 = new Complex(comp.re, comp.im).times(comp);
-            z = z2.plus(c2);
+            z = z2.minus(new Complex(comp.re, comp.im)); 
             count++;
         } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
