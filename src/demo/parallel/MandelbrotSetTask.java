@@ -272,14 +272,19 @@ class MandelbrotSetTask extends Task<Long> {
      * @return number of iterations a value stayed within a given disk.
      */
     private int calc(Complex comp) {
-        int count = 0;
-        Complex c = new Complex(0, 0);
-        do {
-            c = c.times(c).plus(comp);
-            count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
-        return count;
-    }
+    int count = 0;
+    Complex z = new Complex(0, 0);
+
+    do {
+        z = z.times(z)               // стандартное возведение в квадрат
+     .plus(z.conjugate().times(new Complex(0.5, 0)))  // мягкое влияние сопряжения
+     .plus(comp);  
+        count++;
+    } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
+    
+    return count;
+}
+
 
     /**
      * Calculates a color of a given pixel on the image using 
@@ -351,13 +356,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
+            Color.rgb(0, 255, 13, 1),
             Color.RED,
             Color.WHITE,
             Color.RED,
-            Color.rgb(100, 0, 0),
+            Color.rgb(0, 17, 255, 1),
             Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.rgb(234, 0, 255, 1)
         };
         
         /**
