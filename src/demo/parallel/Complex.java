@@ -86,6 +86,61 @@ public class Complex {
     }
 
     /**
+     * Вычитание: this - b
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    public Complex divide(Complex b) {
+        double denominator = b.re * b.re + b.im * b.im;
+        if (denominator == 0) {
+            // Обработка деления на ноль - возвращаем большое число
+            return new Complex(Double.MAX_VALUE, Double.MAX_VALUE);
+        }
+        double real = (this.re * b.re + this.im * b.im) / denominator;
+        double imag = (this.im * b.re - this.re * b.im) / denominator;
+        return new Complex(real, imag);
+    }
+
+    public Complex power(double n) {
+        double r = Math.sqrt(this.re * this.re + this.im * this.im);
+        double theta = Math.atan2(this.im, this.re);
+
+        double newR = Math.pow(r, n);
+        double newTheta = n * theta;
+
+        return new Complex(newR * Math.cos(newTheta), newR * Math.sin(newTheta));
+    }
+
+    public Complex sin() {
+        double real = Math.sin(this.re) * Math.cosh(this.im);
+        double imag = Math.cos(this.re) * Math.sinh(this.im);
+        return new Complex(real, imag);
+    }
+
+    public Complex exp() {
+        double expRe = Math.exp(this.re);
+        return new Complex(expRe * Math.cos(this.im), expRe * Math.sin(this.im));
+    }
+
+    public Complex sqrt() {
+        double r = Math.sqrt(this.re * this.re + this.im * this.im);
+        double theta = Math.atan2(this.im, this.re);
+
+        double newR = Math.sqrt(r);
+        double newTheta = theta / 2;
+
+        return new Complex(newR * Math.cos(newTheta), newR * Math.sin(newTheta));
+    }
+
+    public double abs() {
+        return Math.sqrt(re * re + im * im);
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
