@@ -84,6 +84,25 @@ public class Complex {
         im = imag;
         return this;
     }
+    public double getRe() {
+        return re;
+    }
+
+    public double getIm() {
+        return im;
+    }
+
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    public Complex div(double k) {
+        re /= k;
+        im /= k;
+        return this;
+    }
 
     /**
      * Square of Complex object's length, we're using square of length to 
