@@ -63,26 +63,39 @@ public class Complex {
     /**
      * Add operation.
      * @param b summand
-     * @return this Complex object whose value is (this + b)
+     * @return new Complex object whose value is (this + b)
      */
     public Complex plus(Complex b) {
-        re += b.re;
-        im += b.im;
-        return this;
+        return new Complex(re + b.re, im + b.im);
     }
 
     /**
      * Multiply operation.
      * @param  b multiplier
-     * @return this Complex object whose value is this * b
+     * @return new Complex object whose value is this * b
      */
     public Complex times(Complex b) {
-        Complex a = this;
-        double real = a.re * b.re - a.im * b.im;
-        double imag = a.re * b.im + a.im * b.re;
-        re = real;
-        im = imag;
-        return this;
+        double real = re * b.re - im * b.im;
+        double imag = re * b.im + im * re;
+        return new Complex(real, imag);
+    }
+
+    public Complex cos() {
+        double real = Math.cos(re)*Math.cos(im);
+        double imag = -Math.sin(re)*Math.cos(im);
+        return new Complex(real, imag);
+    }
+
+    public Complex scale(double factor) {
+        return new Complex(re * factor, im * factor);
+    }
+
+    public double getReal() {
+        return re;
+    }
+
+    public double getImag() {
+        return im;
     }
 
     /**
