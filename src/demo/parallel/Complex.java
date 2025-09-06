@@ -49,6 +49,9 @@ public class Complex {
     private double re;   // the real part
     private double im;   // the imaginary part
 
+    public double getRe() { return re; }
+    public double getIm() { return im; }
+
     /** 
      * create a new object with the given real and imaginary parts
      * 
@@ -84,7 +87,11 @@ public class Complex {
         im = imag;
         return this;
     }
-
+    public Complex cos() {
+        double real = Math.cos(re) * Math.cosh(im);
+        double imag = -Math.sin(re) * Math.sinh(im);
+        return new Complex(real, imag);
+    }
     /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
@@ -93,4 +100,5 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
 }
