@@ -81,8 +81,8 @@ public class Complex {
     }
 
     public Complex cos() {
-        double real = Math.cos(re)*Math.cos(im);
-        double imag = -Math.sin(re)*Math.cos(im);
+        double real = Math.cos(re) * Math.cosh(im);
+        double imag = -Math.sin(re) * Math.sinh(im);
         return new Complex(real, imag);
     }
 
