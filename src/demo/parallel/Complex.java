@@ -76,6 +76,15 @@ public class Complex {
         im -= b.im;
         return this;
     }
+
+    public Complex divideByReal(double divisor) {
+        if (divisor == 0) {
+            throw new IllegalArgumentException("0 is not allowed");
+        }
+        re /= divisor;
+        im /= divisor;
+        return this;
+    }
     /**
      * Multiply operation.
      * @param  b multiplier
