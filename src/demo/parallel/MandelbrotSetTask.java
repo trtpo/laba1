@@ -275,7 +275,9 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            // c = c.times(c).plus(comp); // Стандартная формула фрактала
+            // c = c.times(c).times(c).times(c).times(c).plus(comp); // 2 коммит. Изменение формулы фрактала
+            c = c.times(c).minus(comp).dividedBy(comp);; // 3 коммит. Формула с новыми действиями
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -349,17 +351,18 @@ class MandelbrotSetTask extends Task<Long> {
         
         /**
          * Color stops for colors table: color values
+         * Коммит 1. Изменение цветовой схемы
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
+            Color.rgb(40, 40, 0),
+            Color.YELLOW,
             Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.YELLOW,
+            Color.rgb(100, 100, 0),
+            Color.YELLOW,
+            Color.rgb(50, 50, 0)
         };
-        
+
         /**
          * Color stops for colors table: relative position in the table
          */
