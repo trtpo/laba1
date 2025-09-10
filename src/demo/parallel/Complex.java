@@ -93,4 +93,13 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    public Complex cos() {
+        // cos(a + bi) = cos(a) * cosh(b) - i * sin(a) * sinh(b)
+        double a = re;
+        double b = im;
+        return new Complex(Math.cos(a) * Math.cosh(b),
+                -Math.sin(a) * Math.sinh(b));
+    }
+
 }
