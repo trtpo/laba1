@@ -132,13 +132,14 @@ class MandelbrotSetTask extends Task<Long> {
 
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            // Analogous iteration using only '+' and '*': z_{n+1} = (z + c)^2
-            c = c.plus(comp);
-            c = c.times(c);
+            // New fractal equation using extended ops: z_{n+1} = z^3 - z/2 + c
+            Complex z3 = new Complex(z).cube();      // z^3
+            Complex halfZ = new Complex(z).divide(2);  // z/2
+            z = new Complex(z3).minus(halfZ).plus(comp);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 

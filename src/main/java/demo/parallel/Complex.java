@@ -60,6 +60,15 @@ public class Complex {
     }
 
     /**
+     * Copy constructor.
+     * @param other other complex number
+     */
+    public Complex(Complex other) {
+        this.re = other.re;
+        this.im = other.im;
+    }
+
+    /**
      * Add operation.
      * @param b summand
      * @return this Complex object whose value is (this + b)
@@ -67,6 +76,17 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
         return this;
     }
 
@@ -85,6 +105,97 @@ public class Complex {
     }
 
     /**
+     * Scalar multiply operation.
+     * @param s scalar value
+     * @return this Complex object scaled by s
+     */
+    public Complex scale(double s) {
+        re *= s;
+        im *= s;
+        return this;
+    }
+
+    /**
+     * Divide by scalar value.
+     * @param s scalar divisor
+     * @return this Complex object divided by s
+     */
+    public Complex divide(double s) {
+        re /= s;
+        im /= s;
+        return this;
+    }
+
+    /**
+     * Negate this complex number (multiply by -1).
+     * @return this Complex object whose value is -this
+     */
+    public Complex negate() {
+        re = -re;
+        im = -im;
+        return this;
+    }
+
+    /**
+     * Square operation: this = this^2
+     * Uses formula: (a+bi)^2 = (a^2 - b^2) + 2ab i
+     * @return this Complex object squared
+     */
+    public Complex square() {
+        double a = re, b = im;
+        double real = a * a - b * b;
+        double imag = 2 * a * b;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Cube operation: this = this^3
+     * Uses formula: (a+bi)^3 = (a^3 - 3ab^2) + (3a^2b - b^3)i
+     * @return this Complex object cubed
+     */
+    public Complex cube() {
+        double a = re, b = im;
+        double real = a * a * a - 3 * a * b * b;
+        double imag = 3 * a * a * b - b * b * b;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Conjugate operation.
+     * @return this Complex object replaced by its conjugate
+     */
+    public Complex conjugate() {
+        im = -im;
+        return this;
+    }
+
+    /**
+     * Division operation.
+     * @param b divisor
+     * @return this Complex object whose value is this / b
+     */
+    public Complex divide(Complex b) {
+        double denom = b.re * b.re + b.im * b.im;
+        double real = (re * b.re + im * b.im) / denom;
+        double imag = (im * b.re - re * b.im) / denom;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
+     * Create a copy of this complex number.
+     * @return new Complex with same value
+     */
+    public Complex copy() {
+        return new Complex(re, im);
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
@@ -92,4 +203,30 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    /**
+     * Magnitude (absolute value) of the complex number.
+     * @return |this|
+     */
+    public double abs() {
+        return Math.hypot(re, im);
+    }
+
+    /**
+     * Argument (phase angle) of the complex number in radians in range [-pi, pi].
+     * @return arg(this)
+     */
+    public double arg() {
+        return Math.atan2(im, re);
+    }
+
+    /**
+     * Real part accessor (for testing and diagnostics)
+     */
+    public double getRe() { return re; }
+
+    /**
+     * Imaginary part accessor (for testing and diagnostics)
+     */
+    public double getIm() { return im; }
 }
