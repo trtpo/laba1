@@ -102,4 +102,54 @@ public class ComplexTest {
         Complex b = new Complex(1, Math.sqrt(3));
         assertEquals(Math.PI / 3, b.arg(), 1e-9);
     }
+
+    @Test
+    public void testSquareEqualsTimesSelf() {
+        Complex a = new Complex(2, 5);
+        Complex s = new Complex(a).square();
+        Complex t = new Complex(a).times(new Complex(a));
+        assertEquals(t.getRe(), s.getRe(), EPS);
+        assertEquals(t.getIm(), s.getIm(), EPS);
+    }
+
+    @Test
+    public void testCubeEqualsTimesThree() {
+        Complex a = new Complex(-1.5, 0.5);
+        Complex c1 = new Complex(a).cube();
+        Complex c2 = new Complex(a).times(new Complex(a)).times(new Complex(a));
+        assertEquals(c2.getRe(), c1.getRe(), EPS);
+        assertEquals(c2.getIm(), c1.getIm(), EPS);
+    }
+
+    @Test
+    public void testConjugateTwiceIsIdentity() {
+        Complex a = new Complex(2.2, -3.3);
+        Complex b = new Complex(a).conjugate().conjugate();
+        assertEquals(a.getRe(), b.getRe(), EPS);
+        assertEquals(a.getIm(), b.getIm(), EPS);
+    }
+
+    @Test
+    public void testDivideScalarThenScaleBack() {
+        Complex a = new Complex(-7, 14);
+        Complex b = new Complex(a).divide(7).scale(7);
+        assertEquals(a.getRe(), b.getRe(), EPS);
+        assertEquals(a.getIm(), b.getIm(), EPS);
+    }
+
+    @Test
+    public void testLengthSQEqualsAbsSquared() {
+        Complex a = new Complex(0.3, -0.4);
+        double lsq = a.lengthSQ();
+        double abs2 = a.abs() * a.abs();
+        assertEquals(abs2, lsq, EPS);
+    }
+
+    @Test
+    public void testArgQuadrants() {
+        assertEquals(0.0, new Complex(2, 0).arg(), EPS);
+        assertEquals(Math.PI / 2, new Complex(0, 3).arg(), EPS);
+        assertEquals(-Math.PI / 2, new Complex(0, -3).arg(), EPS);
+        assertEquals(Math.PI, Math.abs(new Complex(-2, 0).arg()), 1e-9); // could be pi or -pi
+    }
 }
