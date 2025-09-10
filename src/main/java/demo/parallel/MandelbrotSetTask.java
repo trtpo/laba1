@@ -134,6 +134,7 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
+            // Original Mandelbrot iteration: z_{n+1} = z^2 + c
             c = c.times(c).plus(comp);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
@@ -170,15 +171,30 @@ class MandelbrotSetTask extends Task<Long> {
     }
     
     static final Color[] colors = new Color[256];
+
     static {
-        Color[] cc = { Color.rgb(40, 0, 0), Color.RED, Color.WHITE, Color.RED, Color.rgb(100, 0, 0), Color.RED, Color.rgb(50, 0, 0) };
-        double[] cp = { 0, 0.17, 0.25, 0.30, 0.5, 0.75, 1 };
+        // New cool palette: deep navy -> blue -> cyan -> magenta -> white
+        Color[] cc = {
+            Color.rgb(5, 10, 30),     // deep navy
+            Color.rgb(20, 40, 120),   // dark blue
+            Color.rgb(0, 120, 215),   // accent blue
+            Color.CYAN,               // cyan
+            Color.MAGENTA,            // magenta
+            Color.WHITE               // white
+        };
+        double[] cp = { 0.0, 0.20, 0.40, 0.65, 0.85, 1.0 };
+
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);
-            if (p > cp[j + 1]) { j++; }
-            double val = (p - cp[j]) / (cp[j + 1] - cp[j]);
-            colors[i] = cc[j].interpolate(cc[j + 1], val);
+            while (j + 1 < cp.length && p > cp[j + 1]) {
+                j++;
+            }
+            double span = cp[Math.min(j + 1, cp.length - 1)] - cp[j];
+            double val = span == 0 ? 0 : (p - cp[j]) / span;
+            Color from = cc[Math.min(j, cc.length - 1)];
+            Color to = cc[Math.min(j + 1, cc.length - 1)];
+            colors[i] = from.interpolate(to, val);
         }
     }
 }
