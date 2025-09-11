@@ -28,8 +28,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package demo.parallel;
-
+package com.laba1;
 
 /**
  * A complex number is a number that can be expressed in the form a + b * i, where
@@ -71,6 +70,25 @@ public class Complex {
         return this;
     }
 
+
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    public Complex divide(Complex b) throws ArithmeticException {
+        Complex a = this;
+        if (b.im == 0 && b.re == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        double real = (a.re * b.re + a.im * b.im)/(b.re * b.re + b.im * b.im);
+        double imag = (b.re * a.im - a.re * b.im)/(b.re * b.re + b.im * b.im);
+        re = real;
+        im = imag;
+        return this;
+    }
+
     /**
      * Multiply operation.
      * @param  b multiplier
@@ -92,5 +110,12 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    public double getIm() {
+        return im;
+    }
+    public double getRe() {
+        return re;
     }
 }
