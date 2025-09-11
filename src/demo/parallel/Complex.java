@@ -48,6 +48,8 @@ public class Complex {
     
     private double re;   // the real part
     private double im;   // the imaginary part
+    public double getRe() { return re; }
+    public double getIm() { return im; }
 
     /** 
      * create a new object with the given real and imaginary parts
@@ -93,4 +95,13 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    public Complex cos() {
+        // cos(a + bi) = cos(a) * cosh(b) - i * sin(a) * sinh(b)
+        double a = re;
+        double b = im;
+        return new Complex(Math.cos(a) * Math.cosh(b),
+                -Math.sin(a) * Math.sinh(b));
+    }
+
 }
