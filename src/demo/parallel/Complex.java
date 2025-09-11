@@ -49,6 +49,20 @@ public class Complex {
     private double re;   // the real part
     private double im;   // the imaginary part
 
+    /**
+     * @return the real part of the complex number
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * @return the imaginary part of the complex number
+     */
+    public double getIm() {
+        return im;
+    }
+
     /** * create a new object with the given real and imaginary parts
      * * @param real a complex number real part
      * @param imag a complex number imaginary part
