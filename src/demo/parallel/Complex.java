@@ -5,16 +5,16 @@
  * modification, are permitted provided that the following conditions
  * are met:
  *
- *   - Redistributions of source code must retain the above copyright
- *     notice, this list of conditions and the following disclaimer.
+ * - Redistributions of source code must retain the above copyright
+ * notice, this list of conditions and the following disclaimer.
  *
- *   - Redistributions in binary form must reproduce the above copyright
- *     notice, this list of conditions and the following disclaimer in the
- *     documentation and/or other materials provided with the distribution.
+ * - Redistributions in binary form must reproduce the above copyright
+ * notice, this list of conditions and the following disclaimer in the
+ * documentation and/or other materials provided with the distribution.
  *
- *   - Neither the name of Oracle nor the names of its
- *     contributors may be used to endorse or promote products derived
- *     from this software without specific prior written permission.
+ * - Neither the name of Oracle nor the names of its
+ * contributors may be used to endorse or promote products derived
+ * from this software without specific prior written permission.
  *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
  * IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
@@ -45,15 +45,27 @@ package demo.parallel;
  * @author Alexander Kouznetsov, Tristan Yan
  */
 public class Complex {
-    
+
     private double re;   // the real part
     private double im;   // the imaginary part
 
-    /** 
-     * create a new object with the given real and imaginary parts
-     * 
-     * @param real a complex number real part
-     * @param imag a complex number imaginary part 
+    /**
+     * @return the real part of the complex number
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * @return the imaginary part of the complex number
+     */
+    public double getIm() {
+        return im;
+    }
+
+    /** * create a new object with the given real and imaginary parts
+     * * @param real a complex number real part
+     * @param imag a complex number imaginary part
      */
     public Complex(double real, double imag) {
         re = real;
@@ -86,10 +98,35 @@ public class Complex {
     }
 
     /**
+     * Raise the complex number to the power of the exponent.
+     * @param exponent the power to raise the complex number to
+     * @return this Complex object raised to the power of the exponent
+     */
+    public Complex power(Complex exponent) {
+        if (re == 0 && im == 0) {
+            re = 0;
+            im = 0;
+            return this;
+        }
+
+        double len = Math.sqrt(re * re + im * im);
+        double angle = Math.atan2(im, re);
+
+        double newRe = exponent.re * Math.log(len) - exponent.im * angle;
+        double newIm = exponent.im * Math.log(len) + exponent.re * angle;
+
+        double expRe = Math.exp(newRe);
+
+        re = expRe * Math.cos(newIm);
+        im = expRe * Math.sin(newIm);
+        return this;
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
-    */
+     */
     public double lengthSQ() {
         return re * re + im * im;
     }
