@@ -132,7 +132,7 @@ class MandelbrotSetTask extends Task<Long> {
      * A constant complex number for the linear term 'A' in z_n+1 = z_n^2 + A*z_n + c.
      * You can change these values to explore different fractals.
      */
-    private static final Complex LINEAR_COEFFICIENT_A = new Complex(0.5, 0.2); // MODIFICATION: New constant for the linear term
+    private static final Complex CONSTANT_A = new Complex(0.5, 0.2); // Renamed for clarity, now just a constant 'A'
     
     /**
      * Creates a task to render a MandelBrot set into an image using given
@@ -283,18 +283,18 @@ class MandelbrotSetTask extends Task<Long> {
         Complex z = new Complex(0, 0); // This 'z' is z_n in the equation
         do {
             // Original equation: z_n+1 = z_n^2 + c
-            // Modified equation: z_n+1 = z_n^2 + A*z_n + c
+            // Previous modified equation: z_n+1 = z_n^2 + A*z_n + c
+            // New equation: z_n+1 = conjugate(z_n^2) + c + A
             
-            // Create a temporary complex number for z_n^2
-            // Use getters to access real and imaginary parts
-            Complex zSquared = new Complex(z.getRe(), z.getIm()).times(z); // z_n^2
+            // Calculate z_n^2
+            Complex zSquared = new Complex(z.getRe(), z.getIm()).times(z);
             
-            // Create a temporary complex number for A*z_n
-            // Use getters to access real and imaginary parts
-            Complex aTimesZ = new Complex(LINEAR_COEFFICIENT_A.getRe(), LINEAR_COEFFICIENT_A.getIm()).times(z); // A*z_n
+            // Calculate conjugate(z_n^2)
+            Complex conjugatedZSquared = zSquared.conjugate();
             
-            // Calculate z_n+1 = z_n^2 + A*z_n + c
-            z = zSquared.plus(aTimesZ).plus(comp);
+            // Calculate z_n+1 = conjugate(z_n^2) + c + A
+            // Note: We create new Complex objects for constants to avoid modifying them
+            z = conjugatedZSquared.plus(comp).plus(new Complex(CONSTANT_A.getRe(), CONSTANT_A.getIm()));
             count++;
         } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;

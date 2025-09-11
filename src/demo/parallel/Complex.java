@@ -65,7 +65,7 @@ public class Complex {
      * Returns the real part of this complex number.
      * @return the real part
      */
-    public double getRe() { // ADDED GETTER
+    public double getRe() {
         return re;
     }
     
@@ -73,7 +73,7 @@ public class Complex {
      * Returns the imaginary part of this complex number.
      * @return the imaginary part
      */
-    public double getIm() { // ADDED GETTER
+    public double getIm() {
         return im;
     }
     
@@ -85,6 +85,17 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+    
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) { // ADDED MINUS OPERATION
+        re -= b.re;
+        im -= b.im;
         return this;
     }
     
@@ -103,7 +114,15 @@ public class Complex {
     }
     
     /**
-     * Square of Complex object's length, we're using square of length to 
+     * Returns the complex conjugate of this complex number.
+     * @return a new Complex object representing the conjugate (re - im*i)
+     */
+    public Complex conjugate() { // ADDED CONJUGATE OPERATION
+        return new Complex(re, -im);
+    }
+    
+    /**
+     * Square of Complex object's length, we're using square of length to
      * eliminate the computation of square root
      * @return square of length
      */
