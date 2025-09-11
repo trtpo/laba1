@@ -1,3 +1,4 @@
+// file: src/demo/parallel/Complex.java
 /*
  * Copyright (c) 2013, 2014, Oracle and/or its affiliates. All rights reserved.
  *
@@ -48,18 +49,34 @@ public class Complex {
     
     private double re;   // the real part
     private double im;   // the imaginary part
-
-    /** 
+    
+    /**
      * create a new object with the given real and imaginary parts
-     * 
+     *
      * @param real a complex number real part
-     * @param imag a complex number imaginary part 
+     * @param imag a complex number imaginary part
      */
     public Complex(double real, double imag) {
         re = real;
         im = imag;
     }
-
+    
+    /**
+     * Returns the real part of this complex number.
+     * @return the real part
+     */
+    public double getRe() {
+        return re;
+    }
+    
+    /**
+     * Returns the imaginary part of this complex number.
+     * @return the imaginary part
+     */
+    public double getIm() {
+        return im;
+    }
+    
     /**
      * Add operation.
      * @param b summand
@@ -70,7 +87,18 @@ public class Complex {
         im += b.im;
         return this;
     }
-
+    
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) { // ADDED MINUS OPERATION
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+    
     /**
      * Multiply operation.
      * @param  b multiplier
@@ -84,12 +112,20 @@ public class Complex {
         im = imag;
         return this;
     }
-
+    
     /**
-     * Square of Complex object's length, we're using square of length to 
+     * Returns the complex conjugate of this complex number.
+     * @return a new Complex object representing the conjugate (re - im*i)
+     */
+    public Complex conjugate() { // ADDED CONJUGATE OPERATION
+        return new Complex(re, -im);
+    }
+    
+    /**
+     * Square of Complex object's length, we're using square of length to
      * eliminate the computation of square root
      * @return square of length
-    */
+     */
     public double lengthSQ() {
         return re * re + im * im;
     }
