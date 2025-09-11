@@ -28,8 +28,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package demo.parallel;
-
+package com.laba1;
 
 import java.util.List;
 import java.util.Locale;
@@ -64,7 +63,6 @@ import static java.lang.Math.*;
 import javafx.beans.property.BooleanProperty;
 import javafx.concurrent.Worker;
 import javafx.scene.control.ProgressIndicator;
-
 
 /**
  * UI main class for MandelbrotSet demo.
@@ -294,7 +292,7 @@ public class Main extends Application {
         grid.add(openCloseButton, colIndex, rowIndex, totalColumns, 1);
         GridPane.setHalignment(openCloseButton, HPos.CENTER);
         grid.setId("grid");
-        grid.getStylesheets().add("/demo/parallel/ControlPane.css");
+        grid.getStylesheets().add("/css/ControlPane.css");
 
         sequentialTime.translateXProperty().bind(
                 sequentialTimeBar.add(-1.1).multiply(sequentialProgressBar.widthProperty()));

@@ -77,8 +77,11 @@ public class Complex {
         return this;
     }
 
-    public Complex divide(Complex b) {
+    public Complex divide(Complex b) throws ArithmeticException {
         Complex a = this;
+        if (b.im == 0 && b.re == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
         double real = (a.re * b.re + a.im * b.im)/(b.re * b.re + b.im * b.im);
         double imag = (b.re * a.im - a.re * b.im)/(b.re * b.re + b.im * b.im);
         re = real;
@@ -107,5 +110,12 @@ public class Complex {
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    public double getIm() {
+        return im;
+    }
+    public double getRe() {
+        return re;
     }
 }
