@@ -93,7 +93,8 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp); // пока стандартное уравнение
+            // новая формула: z = z^3 + c
+            c = c.times(c).times(c).plus(comp);
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -134,7 +135,6 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        // новая палитра
         Color[] cc = {
                 Color.rgb(0, 7, 100), // тёмно-синий
                 Color.BLUE,
