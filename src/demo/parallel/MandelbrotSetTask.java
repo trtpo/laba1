@@ -273,13 +273,17 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
+
         do {
-            c = c.times(c).plus(comp).times(new Complex(0.5, 0.5));
+            // Новый вариант: z = z^3 + c
+            z.cube().plus(comp);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
+
         return count;
     }
+
 
     /**
      * Calculates a color of a given pixel on the image using 
