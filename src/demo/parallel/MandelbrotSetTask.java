@@ -77,7 +77,7 @@ class MandelbrotSetTask extends Task<Long> {
         updateProgress(0, height);
         yStream.forEach((int y) -> {
             for (int x = 0; x < width; x++) {
-                if (!(x >= maxX || x < minX || y >= maxY || y < minY)) continue;
+                if (!(x >= maxX ||x < minX || y >= maxY || y < minY)) continue;
                 Color c = antialiased ? calcAntialiasedPixel(x, y) : calcPixel(x, y);
                 if (isCancelled()) return;
                 synchronized(pixelWriter) { pixelWriter.setColor(x, y, c); }
@@ -91,12 +91,20 @@ class MandelbrotSetTask extends Task<Long> {
 
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
+        final Complex ONE = new Complex(1, 0);
+
         do {
-            // новая формула: z = z^3 + c
-            c = c.times(c).times(c).plus(comp);
+            // num = z^2 + c
+            Complex num = z.copy().times(z).plus(comp);
+            // den = conj(z) + 1
+            Complex den = z.copy().conjugate().plus(ONE);
+            // новая формула: z = (z^2 + c) / (conj(z) + 1)
+            z = num.dividedBy(den);
+
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
+
         return count;
     }
 
@@ -135,7 +143,7 @@ class MandelbrotSetTask extends Task<Long> {
 
     static {
         Color[] cc = {
-                Color.rgb(0, 7, 100), // тёмно-синий
+                Color.rgb(0, 7, 100),
                 Color.BLUE,
                 Color.CYAN,
                 Color.YELLOW,
