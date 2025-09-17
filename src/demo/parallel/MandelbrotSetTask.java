@@ -275,7 +275,7 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            c = new Complex(c.getReal(), c.getImag()).cube().plus(comp); // z = z^3 + c
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
         return count;
@@ -346,29 +346,16 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(0, 0, 40),
+                Color.BLUE,
+                Color.CYAN,
+                Color.BLUE,
+                Color.rgb(0, 100, 100),
+                Color.BLUE,
+                Color.rgb(0, 50, 50)
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
+        double[] cp = { 0, 0.17, 0.25, 0.30, 0.5, 0.75, 1 };
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);

@@ -84,7 +84,30 @@ public class Complex {
         im = imag;
         return this;
     }
+    /**
+     * Cube operation.
+     * @return a new Complex object whose value is this^3
+     */
+    public Complex cube() {
+        Complex temp = new Complex(this.re, this.im); // Создаём копию this
+        Complex square = temp.times(temp); // z * z
+        return square.times(this); // (z * z) * z
+    }
+    /**
+     * Returns the real part of the complex number.
+     * @return real part
+     */
+    public double getReal() {
+        return re;
+    }
 
+    /**
+     * Returns the imaginary part of the complex number.
+     * @return imaginary part
+     */
+    public double getImag() {
+        return im;
+    }
     /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
