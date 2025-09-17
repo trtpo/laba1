@@ -343,32 +343,25 @@ class MandelbrotSetTask extends Task<Long> {
     /**
      * Pre-calculated colors table
      */
+    // В классе MandelbrotSetTask изменим цветовую палитру
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
+        // Новая цветовая гамма - сине-зеленая
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(0, 0, 80),
+                Color.BLUE,
+                Color.CYAN,
+                Color.GREEN,
+                Color.rgb(0, 20, 100),
+                Color.YELLOW,
+                Color.rgb(50, 35, 0)
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
+
         double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
+                0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,
+        };
+
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);
