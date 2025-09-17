@@ -38,7 +38,7 @@ import javafx.scene.image.PixelWriter;
 import javafx.scene.paint.Color;
 
 
-/**
+/*
  * Task to render Mandelbrot set using given parameters. See {@link 
  * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
  * double, double, double, double, double, double, double, double, boolean) 
@@ -351,20 +351,13 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.rgb(0, 7, 100), // тёмно-синий
+                Color.BLUE,
+                Color.CYAN,
+                Color.YELLOW,
+                Color.WHITE
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
+        double[] cp = { 0.0, 0.25, 0.5, 0.75, 1.0 };
         
         /**
          * Color table population
