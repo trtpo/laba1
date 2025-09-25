@@ -107,4 +107,20 @@ public class Complex {
     public Complex copy() {
         return new Complex(re, im);
     }
+
+    /**
+     * Gets the real part of this complex number.
+     * @return the real part
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * Gets the imaginary part of this complex number.
+     * @return the imaginary part
+     */
+    public double getIm() {
+        return im;
+    }
 }
