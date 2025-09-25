@@ -30,32 +30,30 @@
  */
 package demo.parallel;
 
-
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import javafx.concurrent.Task;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.paint.Color;
 
-
 /**
- * Task to render Mandelbrot set using given parameters. See {@link 
- * #MandelbrotRendererTask(boolean, javafx.scene.image.PixelWriter, int, int, 
- * double, double, double, double, double, double, double, double, boolean) 
- * constructor} for parameters list. The task returns time in milliseconds as 
+ * Task to render a fractal set using given parameters. See {@link
+ * #MandelbrotSetTask(boolean, javafx.scene.image.PixelWriter, int, int,
+ * double, double, double, double, double, double, double, double, boolean)
+ * constructor} for parameters list. The task returns time in milliseconds as
  * its calculated value.
- * 
+ *
  * <p><i>
  * This source code is provided to illustrate the usage of a given feature
  * or technique and has been deliberately simplified. Additional steps
  * required for a production-quality application, such as security checks,
  * input validation and proper error handling, might not be present in
  * this sample code.</i>
- * 
+ *
  * @author Alexander Kouznetsov, Tristan Yan
  */
 class MandelbrotSetTask extends Task<Long> {
-    
+
     /**
      * Calculation times, deliberately choose it as 256 because we will use the
      * count to calculate Color
@@ -63,72 +61,71 @@ class MandelbrotSetTask extends Task<Long> {
     private static final int CAL_MAX_COUNT = 256;
 
     /**
-     * This is the square of max radius, Mandelbrot set contained in the closed
-     * disk of radius 2 around the origin plus some area around, so 
-     * LENGTH_BOUNDARY is 6.
+     * This is the square of max radius, increased to 10 for the new fractal
+     * to capture more divergent behavior
      */
-    private static final double LENGTH_BOUNDARY = 6d;
+    private static final double LENGTH_BOUNDARY = 10d;
 
     /**
-     * For antialiasing we break each pixel into 3x3 grid and interpolate 
+     * For antialiasing we break each pixel into 3x3 grid and interpolate
      * between values calculated on those grid positions
      */
     private static final int ANTIALIASING_BASE = 3;
-    
+
     /**
      * Sequential vs. parallel calculation mode
      */
     private final boolean parallel;
-    
+
     /**
      * Antialiased mode flag
      */
     private final boolean antialiased;
-    
+
     /**
      * Dimension of the area
      */
     private final int width, height;
-    
+
     /**
      * Rectangle range to exclude from calculations. Used to skip calculations
-     * for parts of MandelbrotSet that are already calculated.
+     * for parts of the fractal that are already calculated.
      */
     private final double minX, minY, maxX, maxY;
-    
+
     /**
      * Real and imaginary part of min and max number in the set we need
      * calculate
      */
     private final double minR, minI, maxR, maxI;
-    
+
     /**
      * Pixel writer to use for writing calculated pixels
      */
     private final PixelWriter pixelWriter;
-    
+
     /**
      * Flag indicating that some new pixels were calculated
      */
     private volatile boolean hasUpdates;
-    
+
     /**
      * Start time of the task in milliseconds
      */
     private volatile long startTime = -1;
-    
+
     /**
      * Total time of the task in milliseconds
      */
     private volatile long taskTime = -1;
-    
+
     /**
      * Progress of the task
      */
     private final AtomicInteger progress = new AtomicInteger(0);
 
     /**
-     * Creates a task to render a MandelBrot set into an image using given
+     * Creates a task to render a fractal into an image using given
      * PixelWriter with given dimensions of the image, given real and imaginary
      * values range and given rectangular area to skip. Also there is a switch
      * that disables more computational-extensive antialiasing mode.
@@ -164,7 +161,7 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * 
+     *
      * @return whether new pixels were written to the image
      */
     public boolean hasUpdates() {
@@ -195,7 +192,7 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * Returns current task execution time while task is running and total 
+     * Returns current task execution time while task is running and total
      * task time when task is finished
      * @return task time in milliseconds
      */
@@ -215,7 +212,6 @@ class MandelbrotSetTask extends Task<Long> {
     @Override
     protected Long call() throws Exception {
         synchronized(pixelWriter) {
-            // Prepares an image 
             for (int x = 0; x < width; x++) {
                 for (int y = 0; y < height; y++) {
                     pixelWriter.setColor(x, y, Color.TRANSPARENT);
@@ -223,8 +219,7 @@ class MandelbrotSetTask extends Task<Long> {
             }
         }
         startTime = System.currentTimeMillis();
-        
-        // We do horizontal lines in parallel when asked
+
         IntStream yStream = IntStream.range(0, height);
         if (parallel) {
             yStream = yStream.parallel();
@@ -233,11 +228,7 @@ class MandelbrotSetTask extends Task<Long> {
         }
         updateProgress(0, height);
         yStream.forEach((int y) -> {
-            
-            // We do pixels in horizontal lines always sequentially
             for (int x = 0; x < width; x++) {
-                
-                // Skip excluded rectangular area
                 if (!(x >= maxX || x < minX || y >= maxY || y < minY)) {
                     continue;
                 }
@@ -262,28 +253,31 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * Calculates number of iterations a complex quadratic polynomials
-     * stays within a disk of some finite radius for a given complex number.
-     * 
-     * This number is used to choose a color for this pixel for precalculated 
-     * color tables.
+     * Calculates number of iterations for the fractal equation:
+     * z = sin(z^3) + c / (z + 0.0001)
      *
      * @param comp a complex number used for calculation
-     * @return number of iterations a value stayed within a given disk.
+     * @return number of iterations a value stayed within a given disk
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
+        Complex c = comp.copy(); // Preserve comp
         do {
-            c = c.times(c).plus(comp.times(comp));
+            Complex zCopy = z.copy();
+            Complex zCubed = zCopy.pow(3);
+            Complex sinTerm = new Complex(zCubed.re, zCubed.im).sin();
+            Complex denominator = z.copy().plus(new Complex(0.0001, 0));
+            Complex rationalTerm = c.copy().divide(denominator);
+            z = sinTerm.plus(rationalTerm);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
     /**
-     * Calculates a color of a given pixel on the image using 
-     * {@link #calc(demo.parallel.Complex) } method.
+     * Calculates a color of a given pixel on the image using
+     * {@link #calc(demo.parallel.Complex)} method.
      * @param x x coordinate of the pixel in the image
      * @param y y coordinate of the pixel in the image
      * @return calculated color of the pixel
@@ -296,7 +290,7 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * Calculates antialised color of a given pixel on the image by dividing
+     * Calculates antialiased color of a given pixel on the image by dividing
      * real and imaginary value ranges of a pixel by {@link #ANTIALIASING_BASE}
      * and doing interpolation between calculated values
      * @param x x coordinate of the pixel in the image
@@ -329,7 +323,7 @@ class MandelbrotSetTask extends Task<Long> {
 
     /**
      * Returns a color for a given iteration count.
-     * @param count number of iterations return by 
+     * @param count number of iterations returned by
      * {@link #calc(demo.parallel.Complex)} method
      * @return color from pre-calculated table
      */
@@ -339,33 +333,31 @@ class MandelbrotSetTask extends Task<Long> {
         }
         return colors[count];
     }
-    
+
     /**
      * Pre-calculated colors table
      */
     static final Color[] colors = new Color[256];
 
     static {
-        
         /**
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(200, 100, 0),
-            Color.YELLOW,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(200, 200, 40),
-            Color.RED,
-            Color.rgb(200, 100, 70)
+                Color.rgb(0, 50, 100),    // Dark blue
+                Color.rgb(100, 200, 255), // Light blue
+                Color.rgb(255, 255, 100), // Yellow
+                Color.rgb(255, 150, 0),   // Orange
+                Color.rgb(200, 50, 50),   // Red
+                Color.rgb(150, 0, 150),   // Purple
+                Color.rgb(50, 50, 50)     // Dark gray
         };
-        
+
         /**
          * Color stops for colors table: relative position in the table
          */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
+        double[] cp = {0, 0.1, 0.3, 0.5, 0.7, 0.9, 1};
+
         /**
          * Color table population
          */
