@@ -1,13 +1,13 @@
 #!/bin/bash
 set -e
 
-SRC_DIR="/Users/danil/program/laba1/laba1-trtpo/src/demo"
-TEST_DIR="/Users/danil/program/laba1/laba1-trtpo/src/test"
+SRC_DIR="/Users/danil/program/laba1/src/demo"
+TEST_DIR="/Users/danil/program/laba1/src/Tests"
 OUT_DIR="out"
 MAIN_CLASS="demo.parallel.Main"
 
 JAVAFX_LIB="/Users/danil/program/laba1/javafx-sdk-24.0.2/lib"
-JUNIT_JAR="/Users/danil/program/laba1/junit-platform-console-standalone-1.10.2.jar"
+JUNIT_JAR="/Users/danil/program/laba1/junit-4.10.jar"
 
 MODE=$1
 
