@@ -4,3 +4,6 @@ out/
 .idea/
 *.swp
 nbproject/
+javafx-sdk-24.0.2/
+*.jar
+*.zip
