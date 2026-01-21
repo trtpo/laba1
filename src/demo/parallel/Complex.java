@@ -46,8 +46,8 @@ package demo.parallel;
  */
 public class Complex {
     
-    private double re;   // the real part
-    private double im;   // the imaginary part
+    public double re;   // the real part
+    public double im;   // the imaginary part
 
     /** 
      * create a new object with the given real and imaginary parts
@@ -93,4 +93,40 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    /**
+     * Divide this complex number by another.
+     */
+    public Complex divide(Complex b) {
+        double denominator = b.re * b.re + b.im * b.im;
+        if (denominator == 0) {
+            throw new ArithmeticException("Division by zero");
+        }
+        double real = (this.re * b.re + this.im * b.im) / denominator;
+        double imag = (this.im * b.re - this.re * b.im) / denominator;
+        return new Complex(real, imag);
+    }
+
+    /**
+     * Compute the absolute value (modulus).
+     */
+    public double abs() {
+        return Math.sqrt(re * re + im * im);
+    }
+
+    /**
+     * Raise this complex number to an integer power.
+     */
+    public Complex pow(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("Negative powers not supported");
+        }
+        Complex result = new Complex(1, 0);
+        Complex base = new Complex(this.re, this.im);
+        for (int i = 0; i < n; i++) {
+            result = result.times(base);
+        }
+        return result;
+    }
 }
+
