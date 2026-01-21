@@ -264,8 +264,8 @@ class MandelbrotSetTask extends Task<Long> {
     /**
      * Calculates number of iterations a complex quadratic polynomials
      * stays within a disk of some finite radius for a given complex number.
-     * 
-     * This number is used to choose a color for this pixel for precalculated 
+     *
+     * This number is used to choose a color for this pixel for precalculated
      * color tables.
      *
      * @param comp a complex number used for calculation
@@ -275,12 +275,17 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex c = new Complex(0, 0);
         do {
-            Complex z2 = c.times(c);
-            Complex z3 = z2.times(c);
-            c = z3.plus(comp);
+            if (c.abs() < 1e-6) {
+                // Избегаем деления на ноль
+                c = c.times(c).plus(comp);
+            } else {
+                Complex term = comp.divide(c);
+                c = c.times(c).plus(term);
+            }
             count++;
         } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
-        return count;
+
+        return count; // ← вот этого не хватало!
     }
 
     /**
