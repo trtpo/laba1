@@ -346,37 +346,18 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
-        Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
-        };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
-        int j = 0;
         for (int i = 0; i < colors.length; i++) {
-            double p = (double) i / (colors.length - 1);
-            if (p > cp[j + 1]) {
-                j++;
+            double t = (double) i / (colors.length - 1);
+            if (t < 0.5) {
+                // Чёрный → синий
+                double s = t * 2;
+                colors[i] = Color.rgb(0, 0, (int)(255 * s));
+            } else {
+                // Синий → белый
+                double s = (t - 0.5) * 2;
+                int val = (int)(255 * s);
+                colors[i] = Color.rgb(val, val, 255);
             }
-            double val = (p - cp[j]) / (cp[j + 1] - cp[j]);
-            colors[i] = cc[j].interpolate(cc[j + 1], val);
         }
     }
 }
