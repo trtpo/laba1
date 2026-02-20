@@ -93,4 +93,26 @@ public class Complex {
     public double lengthSQ() {
         return re * re + im * im;
     }
+
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    /**
+     * Multiply complex number by scalar.
+     * @param k scalar value
+     * @return this Complex object whose value is this * k
+     */
+    public Complex multiply(double k) {
+        re *= k;
+        im *= k;
+        return this;
+    }
 }
