@@ -72,6 +72,17 @@ public class Complex {
     }
 
     /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    /**
      * Multiply operation.
      * @param  b multiplier
      * @return this Complex object whose value is this * b
@@ -83,6 +94,39 @@ public class Complex {
         re = real;
         im = imag;
         return this;
+    }
+
+    /**
+     * Complex conjugate operation.
+     * @return this Complex object whose value is conjugate(this)
+     */
+    public Complex conjugate() {
+        im = -im;
+        return this;
+    }
+
+    /**
+     * Creates a copy of this complex number.
+     * @return copied Complex number
+     */
+    public Complex copy() {
+        return new Complex(re, im);
+    }
+
+    /**
+     * Returns real part of the number.
+     * @return real part
+     */
+    public double getRe() {
+        return re;
+    }
+
+    /**
+     * Returns imaginary part of the number.
+     * @return imaginary part
+     */
+    public double getIm() {
+        return im;
     }
 
     /**
