@@ -262,19 +262,29 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * Calculates number of iterations a complex quadratic polynomials
-     * stays within a disk of some finite radius for a given complex number.
+     * Calculates number of iterations the orbit of 0 stays within a disk of some
+     * finite radius for a given complex number. Each step is {@code z = z*z + c*c}
+     * starting from {@code z = 0} (next value is previous z squared plus c squared).
+     * The classical Mandelbrot rule is {@code z = z*z + c} with the same start.
+     *
+     * This number is used to choose a color for this pixel for precalculated
+     * color tables.
      *
      * @param comp a complex number used for calculation
      * @return number of iterations a value stayed within a given disk.
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex zz = new Complex(z);
+            zz.times(z);
+            Complex c2 = new Complex(comp);
+            c2.times(comp);
+            zz.plus(c2);
+            z = new Complex(zz);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
@@ -343,11 +353,11 @@ class MandelbrotSetTask extends Task<Long> {
 
     static {
         Color[] cc = {
-            Color.rgb(8, 4, 32),
-            Color.rgb(25, 40, 140),
-            Color.rgb(70, 110, 255),
-            Color.rgb(160, 90, 255),
-            Color.rgb(230, 200, 255)
+            Color.rgb(22, 14, 52),
+            Color.rgb(42, 58, 168),
+            Color.rgb(95, 135, 255),
+            Color.rgb(185, 115, 255),
+            Color.rgb(248, 228, 255)
         };
         double[] cp = {0, 0.22, 0.48, 0.74, 1};
         int j = 0;

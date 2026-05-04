@@ -61,6 +61,14 @@ public class Complex {
     }
 
     /**
+     * Copy of another complex value (same class may read private fields of {@code other}).
+     */
+    public Complex(Complex other) {
+        re = other.re;
+        im = other.im;
+    }
+
+    /**
      * Add operation.
      * @param b summand
      * @return this Complex object whose value is (this + b)
