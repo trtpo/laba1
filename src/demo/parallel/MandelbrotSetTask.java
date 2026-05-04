@@ -264,9 +264,6 @@ class MandelbrotSetTask extends Task<Long> {
     /**
      * Calculates number of iterations a complex quadratic polynomials
      * stays within a disk of some finite radius for a given complex number.
-     * 
-     * This number is used to choose a color for this pixel for precalculated 
-     * color tables.
      *
      * @param comp a complex number used for calculation
      * @return number of iterations a value stayed within a given disk.
@@ -282,8 +279,8 @@ class MandelbrotSetTask extends Task<Long> {
     }
 
     /**
-     * Calculates a color of a given pixel on the image using 
-     * {@link #calc(demo.parallel.Complex) } method.
+     * Calculates a color of a given pixel on the image using
+     * {@link #calc(demo.parallel.Complex)}.
      * @param x x coordinate of the pixel in the image
      * @param y y coordinate of the pixel in the image
      * @return calculated color of the pixel
@@ -329,8 +326,7 @@ class MandelbrotSetTask extends Task<Long> {
 
     /**
      * Returns a color for a given iteration count.
-     * @param count number of iterations return by 
-     * {@link #calc(demo.parallel.Complex)} method
+     * @param count number of iterations returned by {@link #calc(demo.parallel.Complex)}
      * @return color from pre-calculated table
      */
     private Color getColor(int count) {
@@ -339,36 +335,21 @@ class MandelbrotSetTask extends Task<Long> {
         }
         return colors[count];
     }
-    
+
     /**
-     * Pre-calculated colors table
+     * Pre-calculated colors table (blue–violet ramp).
      */
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.rgb(8, 4, 32),
+            Color.rgb(25, 40, 140),
+            Color.rgb(70, 110, 255),
+            Color.rgb(160, 90, 255),
+            Color.rgb(230, 200, 255)
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
+        double[] cp = {0, 0.22, 0.48, 0.74, 1};
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);
