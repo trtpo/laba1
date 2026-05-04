@@ -135,4 +135,18 @@ public class Complex {
     public double modulus() {
         return Math.sqrt(re * re + im * im);
     }
+
+    /**
+     * @return real part (same package tests)
+     */
+    double real() {
+        return re;
+    }
+
+    /**
+     * @return imaginary part (same package tests)
+     */
+    double imaginary() {
+        return im;
+    }
 }
