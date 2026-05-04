@@ -80,6 +80,17 @@ public class Complex {
     }
 
     /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
+        return this;
+    }
+
+    /**
      * Multiply operation.
      * @param  b multiplier
      * @return this Complex object whose value is this * b
@@ -94,11 +105,34 @@ public class Complex {
     }
 
     /**
+     * Divide operation.
+     * @param b divisor (non-zero)
+     * @return this Complex object whose value is this / b
+     */
+    public Complex divide(Complex b) {
+        Complex a = this;
+        double den = b.re * b.re + b.im * b.im;
+        double real = (a.re * b.re + a.im * b.im) / den;
+        double imag = (a.im * b.re - a.re * b.im) / den;
+        re = real;
+        im = imag;
+        return this;
+    }
+
+    /**
      * Square of Complex object's length, we're using square of length to 
      * eliminate the computation of square root
      * @return square of length
     */
     public double lengthSQ() {
         return re * re + im * im;
+    }
+
+    /**
+     * Modulus (absolute value) |this| = sqrt(re^2 + im^2).
+     * @return non-negative modulus
+     */
+    public double modulus() {
+        return Math.sqrt(re * re + im * im);
     }
 }
