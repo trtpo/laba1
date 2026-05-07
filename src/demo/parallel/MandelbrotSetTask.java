@@ -273,13 +273,25 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex z2 = z.pow(2);
+            Complex z4 = z2.times(z2);
+            Complex numer = z4.minus(z2);
+            Complex denom = z.minus(new Complex(0.25, 0.0));
+            Complex term;
+            if (denom.abs() < 1e-12) {
+                term = numer;
+            } else {
+                term = numer.divide(denom);
+            }
+            z = term.plus(comp);
+
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
+
 
     /**
      * Calculates a color of a given pixel on the image using 
@@ -346,36 +358,27 @@ class MandelbrotSetTask extends Task<Long> {
     static final Color[] colors = new Color[256];
 
     static {
-        
-        /**
-         * Color stops for colors table: color values
-         */
+        // Новая гамма: бело - жёлто - оранжевая
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+                Color.WHITE,
+                Color.rgb(255, 255, 200),
+                Color.rgb(255, 240, 160),
+                Color.rgb(255, 220, 120),
+                Color.rgb(255, 200, 80),
+                Color.rgb(255, 170, 40),
+                Color.rgb(220, 120, 0)
         };
-        
-        /**
-         * Color stops for colors table: relative position in the table
-         */
-        double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
-        
-        /**
-         * Color table population
-         */
+
+        double[] cp = {0.0, 0.12, 0.28, 0.45, 0.70, 0.88, 1.0};
+
         int j = 0;
         for (int i = 0; i < colors.length; i++) {
             double p = (double) i / (colors.length - 1);
-            if (p > cp[j + 1]) {
+            while (j + 1 < cp.length && p > cp[j + 1]) {
                 j++;
             }
-            double val = (p - cp[j]) / (cp[j + 1] - cp[j]);
+            double denom = (cp[j + 1] - cp[j]);
+            double val = denom == 0 ? 0 : (p - cp[j]) / denom;
             colors[i] = cc[j].interpolate(cc[j + 1], val);
         }
     }
