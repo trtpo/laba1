@@ -275,13 +275,23 @@ class MandelbrotSetTask extends Task<Long> {
         int count = 0;
         Complex z = new Complex(0, 0);
         do {
-            z.times(z);
-            z.times(z);
-            z.plus(comp);
+            Complex z2 = z.pow(2);
+            Complex z4 = z2.times(z2);
+            Complex numer = z4.minus(z2);
+            Complex denom = z.minus(new Complex(0.25, 0.0));
+            Complex term;
+            if (denom.abs() < 1e-12) {
+                term = numer;
+            } else {
+                term = numer.divide(denom);
+            }
+            z = term.plus(comp);
+
             count++;
         } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
+
 
     /**
      * Calculates a color of a given pixel on the image using 
