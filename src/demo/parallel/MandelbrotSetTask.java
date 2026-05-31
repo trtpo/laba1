@@ -351,20 +351,20 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.rgb(5, 12, 30),
+            Color.rgb(0, 88, 122),
+            Color.rgb(24, 178, 166),
+            Color.rgb(255, 221, 105),
+            Color.rgb(238, 94, 83),
+            Color.rgb(88, 53, 139),
+            Color.rgb(10, 10, 18)
         };
         
         /**
          * Color stops for colors table: relative position in the table
          */
         double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
+            0, 0.12, 0.28, 0.43, 0.62, 0.82, 1,};
         
         /**
          * Color table population
