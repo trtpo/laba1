@@ -273,11 +273,15 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex zSquared = z.copy().times(z.copy());
+            Complex cSquared = comp.copy().times(comp.copy());
+            Complex conjugateShift = comp.copy().conjugate().scale(0.25);
+            Complex damping = z.copy().scale(0.12);
+            z = zSquared.plus(cSquared).plus(conjugateShift).minus(damping);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
@@ -351,20 +355,20 @@ class MandelbrotSetTask extends Task<Long> {
          * Color stops for colors table: color values
          */
         Color[] cc = {
-            Color.rgb(40, 0, 0),
-            Color.RED,
-            Color.WHITE,
-            Color.RED,
-            Color.rgb(100, 0, 0),
-            Color.RED,
-            Color.rgb(50, 0, 0)
+            Color.rgb(5, 12, 30),
+            Color.rgb(0, 88, 122),
+            Color.rgb(24, 178, 166),
+            Color.rgb(255, 221, 105),
+            Color.rgb(238, 94, 83),
+            Color.rgb(88, 53, 139),
+            Color.rgb(10, 10, 18)
         };
         
         /**
          * Color stops for colors table: relative position in the table
          */
         double[] cp = {
-            0, 0.17, 0.25, 0.30, 0.5, 0.75, 1,};
+            0, 0.12, 0.28, 0.43, 0.62, 0.82, 1,};
         
         /**
          * Color table population
