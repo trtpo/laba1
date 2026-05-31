@@ -61,6 +61,28 @@ public class Complex {
     }
 
     /**
+     * @return real part of this complex number
+     */
+    public double getReal() {
+        return re;
+    }
+
+    /**
+     * @return imaginary part of this complex number
+     */
+    public double getImag() {
+        return im;
+    }
+
+    /**
+     * Creates a copy of this complex number.
+     * @return copied Complex object
+     */
+    public Complex copy() {
+        return new Complex(re, im);
+    }
+
+    /**
      * Add operation.
      * @param b summand
      * @return this Complex object whose value is (this + b)
@@ -68,6 +90,17 @@ public class Complex {
     public Complex plus(Complex b) {
         re += b.re;
         im += b.im;
+        return this;
+    }
+
+    /**
+     * Subtract operation.
+     * @param b subtrahend
+     * @return this Complex object whose value is (this - b)
+     */
+    public Complex minus(Complex b) {
+        re -= b.re;
+        im -= b.im;
         return this;
     }
 
@@ -82,6 +115,26 @@ public class Complex {
         double imag = a.re * b.im + a.im * b.re;
         re = real;
         im = imag;
+        return this;
+    }
+
+    /**
+     * Multiply by a real number.
+     * @param alpha multiplier
+     * @return this Complex object whose value is alpha * this
+     */
+    public Complex scale(double alpha) {
+        re *= alpha;
+        im *= alpha;
+        return this;
+    }
+
+    /**
+     * Complex conjugate operation.
+     * @return this Complex object whose value is the conjugate of this
+     */
+    public Complex conjugate() {
+        im = -im;
         return this;
     }
 

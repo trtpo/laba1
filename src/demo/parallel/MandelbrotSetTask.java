@@ -273,11 +273,15 @@ class MandelbrotSetTask extends Task<Long> {
      */
     private int calc(Complex comp) {
         int count = 0;
-        Complex c = new Complex(0, 0);
+        Complex z = new Complex(0, 0);
         do {
-            c = c.times(c).plus(comp);
+            Complex zSquared = z.copy().times(z.copy());
+            Complex cSquared = comp.copy().times(comp.copy());
+            Complex conjugateShift = comp.copy().conjugate().scale(0.25);
+            Complex damping = z.copy().scale(0.12);
+            z = zSquared.plus(cSquared).plus(conjugateShift).minus(damping);
             count++;
-        } while (count < CAL_MAX_COUNT && c.lengthSQ() < LENGTH_BOUNDARY);
+        } while (count < CAL_MAX_COUNT && z.lengthSQ() < LENGTH_BOUNDARY);
         return count;
     }
 
